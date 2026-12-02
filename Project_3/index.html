@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Computer Graphics Project 3: Blink</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<canvas id="canvas"></canvas>
+
+    <div id="panel">
+    <div class="head">
+      <h1>The Hero's Hollow</h1>
+      <div class="by">Project 3 - Graphics BLINK - by <span id="authors">Jaxon Polo</span></div>
+      <button id="hide-panel" type="button" style="float:right; margin-top:-34px">hide (H)</button>
+    </div>
+    <details>
+      <summary>About / how to use</summary>
+      <p>An adventurer looks up at the statue of a forgotten hero in a bed of blue flowers. Light, colour and
+         texture drift from afternoon, through a stained-glass sunset, into a moonlit night, and back to dawn.</p>
+      <ul>
+        <li>Drag: orbit - Shift/right-drag: pan - Wheel: zoom - R: reset</li>
+        <li>Click the ground: a ripple of light runs through the flowers</li>
+        <li>Tabs or keys 1-4: Light - Controls - Effects - Show</li>
+        <li>H hides this panel. In Show: Space = pause, ← → = scrub</li>
+      </ul>
+    </details>
+    <label class="model">
+      Model
+      <select id="model-select">
+        <option value="hero" selected>Hero statue</option>
+        <option value="spot">Spot the cow</option>
+        <option value="teapot">Utah teapot</option>
+      </select>
+    </label>
+    <button id="reset-view" type="button">Reset view</button>
+    <div id="status"></div>
+
+    <nav id="tabs">
+      <button type="button" data-tab="L1">1 · Light</button>
+      <button type="button" data-tab="L2">2 · Controls</button>
+      <button type="button" data-tab="L3">3 · Effects</button>
+      <button type="button" data-tab="L4">4 · Show</button>
+    </nav>
+    <section class="tab" id="tab-L1"></section>
+    <section class="tab" id="tab-L2" hidden></section>
+    <section class="tab" id="tab-L3" hidden></section>
+    <section class="tab" id="tab-L4" hidden></section>
+
+    <div class="credits">
+      Spot: Keenan Crane, public domain
+      (<a href="https://www.cs.cmu.edu/~kmcrane/Projects/ModelRepository/" target="_blank" rel="noopener">model repository</a>).<br>
+      Teapot and bricks: Univ. of Utah CS 4600 (Cem Yuksel); Martin Newell's 1975 Utah teapot.
+      Everything else (geometry, textures, music) is generated in code.
+    </div>
+  </div>
+
+  <div id="error" hidden></div>
+
+  <script src="lib/gl-matrix-min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
